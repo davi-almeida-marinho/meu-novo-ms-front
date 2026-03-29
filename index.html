@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Gerenciador de Tarefas: Projeto MS</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; color: #1c1e21; }
+        
+        /* Header Profissional */
+        header { width: 100%; padding: 20px 40px; background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; box-sizing: border-box; }
+        .app-title { font-size: 24px; font-weight: 700; color: #1877f2; letter-spacing: -0.5px; }
+        .user-nav { display: flex; align-items: center; gap: 15px; }
+        
+        /* Foto do Perfil */
+        .galo-pic { width: 42px; height: 42px; border-radius: 50%; background-color: #000; border: 2px solid #1877f2; background-image: url('https://upload.wikimedia.org/wikipedia/pt/e/e5/Clube_Atl%C3%A9tico_Mineiro_logo.png'); background-size: 80%; background-repeat: no-repeat; background-position: center; }
+        
+        .btn-nav { padding: 10px 20px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; transition: 0.2s; }
+        .btn-login { color: #1877f2; border: 1px solid #1877f2; }
+        .btn-login:hover { background-color: #f0f7ff; }
+        .btn-create { color: white; background-color: #1877f2; border: none; }
+        .btn-create:hover { background-color: #166fe5; }
+
+        /* Conteúdo Principal */
+        main { max-width: 1100px; width: 90%; padding: 50px 0; }
+        .hero { text-align: center; margin-bottom: 50px; }
+        h1 { font-size: 36px; margin-bottom: 10px; color: #1c1e21; }
+        .subtitle { color: #606770; font-size: 18px; }
+
+        /* Grid de 12 Tarefas */
+        .task-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+        .task-card { background: white; padding: 30px 20px; border-radius: 15px; box-shadow: 0 2px 12px rgba(0,0,0,0.05); text-align: center; position: relative; transition: all 0.3s ease; border: 1px solid #e4e6eb; }
+        .task-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); border-color: #1877f2; }
+        
+        .task-num { position: absolute; top: 15px; left: 15px; font-size: 14px; font-weight: 800; color: #bcc0c4; }
+        .task-icon { font-size: 45px; margin-bottom: 20px; display: block; filter: drop-shadow(0 4px 4px rgba(0,0,0,0.1)); }
+        .task-title { font-size: 18px; font-weight: 700; margin-bottom: 12px; color: #1c1e21; }
+        .task-desc { font-size: 14px; color: #606770; line-height: 1.5; margin-bottom: 20px; min-height: 42px; }
+        
+        /* Status das Tarefas */
+        .status-btn { display: inline-block; padding: 8px 20px; border-radius: 20px; font-size: 13px; font-weight: 600; text-decoration: none; transition: 0.2s; }
+        
+        /* Tarefa Ativa */
+        .active-task { border-left: 4px solid #1877f2; }
+        .active-task .status-btn { background-color: #1877f2; color: white; }
+        .active-task .status-btn:hover { background-color: #166fe5; }
+
+        /* Tarefa Bloqueada */
+        .locked-task { opacity: 0.7; background-color: #f9fafb; cursor: not-allowed; }
+        .locked-task .status-btn { background-color: #e4e6eb; color: #8d949e; pointer-events: none; }
+        .locked-task .task-icon { grayscale: 100%; opacity: 0.5; }
+
+        footer { margin-top: 60px; padding: 40px; border-top: 1px solid #dddfe2; width: 100%; text-align: center; color: #606770; font-size: 14px; }
+        footer a { color: #1877f2; text-decoration: none; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="app-title">PROJETO MS</div>
+        <div class="user-nav">
+            <a href="login.html" class="btn-nav btn-login">Entrar</a>
+            <a href="cadastro.html" class="btn-nav btn-create">Começar Agora</a>
+            <div class="galo-pic"></div>
+        </div>
+    </header>
+
+    <main>
+        <div class="hero">
+            <h1>Plano de Execução</h1>
+            <p class="subtitle">Complete as 12 tarefas sequenciais para finalizar o projeto.</p>
+        </div>
+        
+        <div class="task-grid" id="grid">
+            <div class="task-card active-task">
+                <span class="task-num">01</span>
+                <span class="task-icon">🐔</span>
+                <div class="task-title">Quiz do Galo</div>
+                <p class="task-desc">Avaliação inicial de conhecimentos sobre o Clube Atlético Mineiro.</p>
+                <a href="#" class="status-btn">Iniciar Tarefa</a>
+            </div>
+
+            <script>
+                const novasTarefas = [
+                    { icon: '🗺️', title: 'Geolocalização MG', desc: 'Mapeamento de coordenadas dos principais pontos históricos.' },
+                    { icon: '💾', title: 'Calculadora', desc: 'Permite você calular certas quantidades de números determinadas por você ' },
+                    { icon: '⚡', title: 'Otimização de Fluxo', desc: 'Análise de performance em algoritmos de busca.' },
+                    { icon: '🔒', title: 'Criptografia Base', desc: 'Implementação de lógica de segurança para senhas.' },
+                    { icon: '📡', title: 'Consumo de API', desc: 'Integração com serviços externos de clima ou mapas.' },
+                    { icon: '📊', title: 'Relatório Mensal', desc: 'Geração automática de gráficos de desempenho.' },
+                    { icon: '☁️', title: 'Deploy em Nuvem', desc: 'Configuração de ambiente para hospedagem escalável.' },
+                    { icon: '📱', title: 'Interface Responsiva', desc: 'Ajuste de layouts para dispositivos móveis e tablets.' },
+                    { icon: '🧪', title: 'Testes Unitários', desc: 'Validação de métodos de Service no back-end.' },
+                    { icon: '🐳', title: 'Containerização', desc: 'Criação de imagens Docker para o banco de dados.' },
+                    { icon: '🚀', title: 'Lançamento Final', desc: 'Revisão completa e entrega do microserviço.' }
+                ];
+
+                const grid = document.getElementById('grid');
+                novasTarefas.forEach((t, i) => {
+                    const num = (i + 2).toString().padStart(2, '0');
+                    grid.innerHTML += `
+                        <div class="task-card locked-task">
+                            <span class="task-num">${num}</span>
+                            <span class="task-icon">${t.icon}</span>
+                            <div class="task-title">${t.title}</div>
+                            <p class="task-desc">${t.desc}</p>
+                            <a href="#" class="status-btn">Bloqueada</a>
+                        </div>
+                    `;
+                });
+            </script>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 Projeto MS - Desenvolvido por você. <br> 
+        Precisa de ajuda? <a href="cadastro.html">Crie sua conta</a> para suporte.</p>
+    </footer>
+
+</body>
+</html>

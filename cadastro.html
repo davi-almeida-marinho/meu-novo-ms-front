@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Criar Conta - Desafio MS</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f0f2f5; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; flex-direction: column; }
+        .back-link { margin-bottom: 20px; text-decoration: none; color: #1877f2; font-weight: 600; }
+        .card { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); width: 100%; max-width: 400px; }
+        h2 { color: #1c1e21; text-align: center; margin-bottom: 25px; }
+        label { display: block; margin-bottom: 5px; color: #4b4f56; font-size: 14px; }
+        input, select { width: 100%; padding: 12px; margin-bottom: 20px; border: 1px solid #dddfe2; border-radius: 6px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background-color: #1877f2; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 17px; font-weight: 600; }
+        #mensagem { margin-top: 20px; text-align: center; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">← Voltar para a Explicação</a>
+    <div class="card">
+        <h2>Criar conta</h2>
+        <form id="formUsuario">
+            <label>Nome Completo</label>
+            <input type="text" id="nome" required>
+            <label>Idade</label>
+            <input type="number" id="idade" required>
+            <label>Gênero</label>
+            <select id="generoSelect" required>
+                <option value="" disabled selected>Selecione</option>
+                <option value="Homem cis">Masculino</option>
+                <option value="Mulher cis">Feminino</option>
+                <option value="Personalizado">Personalizado</option>
+            </select>
+            <input type="text" id="generoPersonalizado" class="hidden" placeholder="Qual seu gênero?">
+            <label>Senha</label>
+            <input type="password" id="senha" required minlength="6">
+            <button type="submit">Finalizar Cadastro</button>
+        </form>
+        <div id="mensagem"></div>
+    </div>
+
+    <script>
+        const generoSelect = document.getElementById('generoSelect');
+        const generoPers = document.getElementById('generoPersonalizado');
+        generoSelect.addEventListener('change', () => {
+            if(generoSelect.value === 'Personalizado') generoPers.classList.remove('hidden');
+            else generoPers.classList.add('hidden');
+        });
+
+        document.getElementById('formUsuario').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const gen = generoSelect.value === 'Personalizado' ? generoPers.value : generoSelect.value;
+            const dados = {
+                nome: document.getElementById('nome').value,
+                idade: parseInt(document.getElementById('idade').value),
+                genero: gen,
+                senha: document.getElementById('senha').value
+            };
+            try {
+                const response = await fetch('http://localhost:8080/usuarios', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(dados)
+                });
+                const txt = await response.text();
+                document.getElementById('mensagem').innerText = response.ok ? "✓ " + txt : "✕ Erro: " + txt;
+                if(response.ok) setTimeout(() => window.location.href = "index.html", 2000);
+            } catch (err) {
+                document.getElementById('mensagem').innerText = "Erro de conexão!";
+            }
+        });
+    </script>
+</body>
+</html>
